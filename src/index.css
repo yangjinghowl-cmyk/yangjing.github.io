@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Kanit", ui-sans-serif, system-ui, sans-serif;
+  --font-chinese: "Noto Sans SC", sans-serif;
+  --color-dark: #0C0C0C;
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-strong: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html, body, #root {
+    @apply bg-dark text-white font-sans m-0 p-0 overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .hero-heading {
+    background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass {
+    @apply backdrop-blur-xl bg-glass border border-white/10;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-glass-strong border border-white/15 shadow-2xl;
+  }
+
+  .chinese-sub {
+    @apply text-[10px] tracking-[2px] opacity-60 font-light uppercase font-chinese;
+  }
+
+  .glow-orb {
+    @apply absolute w-[600px] h-[600px] rounded-full pointer-events-none;
+    background: radial-gradient(circle, rgba(100, 105, 115, 0.15) 0%, transparent 70%);
+  }
+
+  .text-chinese {
+    @apply font-chinese;
+  }
+}
+
+.overflow-x-clip {
+  overflow-x: clip;
+}
